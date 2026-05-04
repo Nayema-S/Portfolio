@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQA Engineer Portfolio - Research & R&D</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .home {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 6rem 2rem;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .home h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: slideInDown 0.8s ease;
+        }
+
+        .home p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: slideInUp 0.8s ease;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-top: 1rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #667eea;
+            text-align: center;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 1rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: #764ba2;
+        }
+
+        .about-content {
+            background: #f4f4f4;
+            padding: 2rem;
+            border-radius: 8px;
+            line-height: 1.8;
+        }
+
+        .education-item,
+        .achievement-item,
+        .project-item,
+        .publication-item,
+        .certificate-item {
+            background: white;
+            border-left: 4px solid #667eea;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .education-item h3,
+        .achievement-item h3,
+        .project-item h3,
+        .publication-item h3,
+        .certificate-item h3 {
+            color: #667eea;
+        }
+
+        .date {
+            color: #888;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .project-card-content {
+            padding: 1.5rem;
+        }
+
+        .project-card h3 {
+            margin-top: 0;
+        }
+
+        .skills-tag {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin: 0.3rem 0.3rem 0.3rem 0;
+        }
+
+        .contact-section {
+            background: #f4f4f4;
+            padding: 3rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .contact-info {
+            margin: 1.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        .contact-info a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            .home h1 {
+                font-size: 2rem;
+            }
+
+            .home p {
+                font-size: 1rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            section {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header>
+        <nav>
+            <div class="logo">SQA Portfolio</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#research">Research & Pub</a></li>
+                <li><a href="#certificates">Certificates</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="home">
+        <h1>Welcome to My Portfolio</h1>
+        <p>Software Quality Assurance Engineer | Research & R&D Enthusiast</p>
+        <p>Dedicated to ensuring software excellence through rigorous testing and innovation</p>
+        <a href="#about" class="cta-button">Learn More</a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>About Me</h2>
+        <div class="about-content">
+            <p>I am a dedicated SQA Engineer with a passion for ensuring software quality and driving innovation through research and development. With expertise in test automation, quality assurance methodologies, and emerging technologies, I am committed to delivering robust and reliable software solutions.</p>
+            <p style="margin-top: 1rem;">My journey in SQA has equipped me with strong analytical skills, attention to detail, and a commitment to continuous improvement. I actively contribute to research initiatives and stay updated with the latest trends in quality assurance.</p>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <h2>Education</h2>
+        
+        <div class="education-item">
+            <h3>Bachelor of Technology / Engineering</h3>
+            <p class="date">Expected Graduation: [Year]</p>
+            <p><strong>Institution:</strong> [University Name]</p>
+            <p><strong>Field:</strong> [Computer Science / Information Technology / Related Field]</p>
+            <p><strong>CGPA:</strong> [Your CGPA]</p>
+        </div>
+
+        <div class="education-item">
+            <h3>Relevant Certifications in Progress</h3>
+            <p class="date">[Year]</p>
+            <p><strong>Certification:</strong> ISTQB, Selenium, or other relevant SQA certifications</p>
+            <p>Focus areas: Test Automation, Quality Management, and Advanced Testing Techniques</p>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements">
+        <h2>Achievements</h2>
+
+        <div class="achievement-item">
+            <h3>🏆 Bug Detection Excellence</h3>
+            <p class="date">2024</p>
+            <p>Recognized for identifying critical bugs that prevented potential production failures, saving significant resources and improving system reliability.</p>
+        </div>
+
+        <div class="achievement-item">
+            <h3>🏆 Test Automation Implementation</h3>
+            <p class="date">2023-2024</p>
+            <p>Successfully implemented automated testing framework that increased test coverage by 40% and reduced manual testing time.</p>
+        </div>
+
+        <div class="achievement-item">
+            <h3>🏆 Quality Process Improvement</h3>
+            <p class="date">2023</p>
+            <p>Led initiative to establish best practices in QA processes, resulting in 30% improvement in defect detection rate.</p>
+        </div>
+
+        <div class="achievement-item">
+            <h3>🏆 Best Team Player Award</h3>
+            <p class="date">2024</p>
+            <p>Recognized for exceptional collaboration and contribution to team success in delivering quality software solutions.</p>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2>Projects</h2>
+        
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-card-content">
+                    <h3>Test Automation Framework</h3>
+                    <p class="date">2024</p>
+                    <p>Developed a comprehensive test automation framework using Selenium and Python, supporting cross-browser testing and CI/CD integration.</p>
+                    <div>
+                        <span class="skills-tag">Selenium</span>
+                        <span class="skills-tag">Python</span>
+                        <span class="skills-tag">CI/CD</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-card-content">
+                    <h3>API Testing Suite</h3>
+                    <p class="date">2023-2024</p>
+                    <p>Created comprehensive API testing suite for REST and GraphQL services with automated regression testing capabilities.</p>
+                    <div>
+                        <span class="skills-tag">Postman</span>
+                        <span class="skills-tag">REST API</span>
+                        <span class="skills-tag">GraphQL</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-card-content">
+                    <h3>Performance Testing Analysis</h3>
+                    <p class="date">2023</p>
+                    <p>Conducted performance testing and load testing analysis on web applications, providing optimization recommendations.</p>
+                    <div>
+                        <span class="skills-tag">JMeter</span>
+                        <span class="skills-tag">Performance</span>
+                        <span class="skills-tag">LoadTesting</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-card-content">
+                    <h3>Mobile App Testing</h3>
+                    <p class="date">2023</p>
+                    <p>Executed comprehensive testing for mobile applications across iOS and Android platforms with focus on usability and functionality.</p>
+                    <div>
+                        <span class="skills-tag">Appium</span>
+                        <span class="skills-tag">Mobile</span>
+                        <span class="skills-tag">iOS/Android</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research & Publications Section -->
+    <section id="research">
+        <h2>Research & Publications</h2>
+
+        <div class="publication-item">
+            <h3>Research Paper: Machine Learning in Software Testing</h3>
+            <p class="date">2024</p>
+            <p><strong>Publication:</strong> [Journal/Conference Name]</p>
+            <p>Explored the application of machine learning algorithms in predicting software defects and optimizing test case generation. This research demonstrates the potential of AI in enhancing QA processes.</p>
+        </div>
+
+        <div class="publication-item">
+            <h3>Research Paper: Challenges in Test Automation</h3>
+            <p class="date">2023</p>
+            <p><strong>Publication:</strong> [Journal/Conference Name]</p>
+            <p>Comprehensive analysis of common challenges faced in test automation implementation and best practices for overcoming them in enterprise environments.</p>
+        </div>
+
+        <div class="publication-item">
+            <h3>Research Project: AI-Driven Test Case Generation</h3>
+            <p class="date">2023-2024</p>
+            <p>Developed a prototype system using AI algorithms to automatically generate test cases from requirements, reducing manual effort and improving test coverage.</p>
+        </div>
+
+        <div class="publication-item">
+            <h3>White Paper: Quality Metrics for Agile Development</h3>
+            <p class="date">2023</p>
+            <p>Published white paper detailing effective quality metrics specific to agile development environments, helping organizations measure and improve software quality.</p>
+        </div>
+    </section>
+
+    <!-- Certificates Section -->
+    <section id="certificates">
+        <h2>Certificates & Certifications</h2>
+
+        <div class="certificate-item">
+            <h3>ISTQB Certified Tester - Foundation Level</h3>
+            <p class="date">Certificate ID: [ID] | 2023</p>
+            <p>International certification validating expertise in software testing fundamentals, best practices, and standard terminology.</p>
+        </div>
+
+        <div class="certificate-item">
+            <h3>Selenium WebDriver Certification</h3>
+            <p class="date">2023</p>
+            <p>Advanced certification in Selenium test automation framework demonstrating proficiency in automated testing using industry-standard tools.</p>
+        </div>
+
+        <div class="certificate-item">
+            <h3>JIRA Administration & Project Management</h3>
+            <p class="date">2023</p>
+            <p>Certification in JIRA usage and project management methodologies, demonstrating expertise in issue tracking and agile project management.</p>
+        </div>
+
+        <div class="certificate-item">
+            <h3>API Testing with Postman</h3>
+            <p class="date">2022</p>
+            <p>Specialized certification in REST API testing using Postman, covering advanced API testing scenarios and automation.</p>
+        </div>
+
+        <div class="certificate-item">
+            <h3>Performance Testing with JMeter</h3>
+            <p class="date">2022</p>
+            <p>Certification in Apache JMeter demonstrating capabilities in load testing, stress testing, and performance analysis.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>Contact</h2>
+        <div class="contact-section">
+            <h3>Get In Touch</h3>
+            <div class="contact-info">
+                <p><strong>Email:</strong> <a href="mailto:your.email@example.com">your.email@example.com</a></p>
+            </div>
+            <div class="contact-info">
+                <p><strong>Phone:</strong> <a href="tel:+1234567890">+1 (234) 567-8900</a></p>
+            </div>
+            <div class="contact-info">
+                <p><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/yourprofile" target="_blank">linkedin.com/in/yourprofile</a></p>
+            </div>
+            <div class="contact-info">
+                <p><strong>GitHub:</strong> <a href="https://github.com/yourprofile" target="_blank">github.com/yourprofile</a></p>
+            </div>
+            <div class="contact-info">
+                <p><strong>Location:</strong> City, Country</p>
+            </div>
+            <p style="margin-top: 2rem; color: #666;">Feel free to reach out for collaboration opportunities, research discussions, or professional inquiries.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 SQA Engineer Portfolio. All rights reserved.</p>
+        <p>Dedicated to Quality, Innovation, and Excellence in Software Testing</p>
+    </footer>
+</body>
+</html>
